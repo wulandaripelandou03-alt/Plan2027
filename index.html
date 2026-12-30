@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027 Faith &amp; Life Planner</title>
+<meta name="claude:search" content="A soft pink 2027 Christian digital planner in Indonesian. Keep a daily journal, prayers, gratitude, goals, monthly plans, Bible reading progress and a simple budget, with JSON backup.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planner 2027">
+<meta name="theme-color" content="#fbeef0">
+<style>
+:root{--bg:#fbeef0;--card:#fffaf5;--ink:#4a2e36;--mute:#8d6a72;--rose:#a94f66;--blush:#f3cfd5;--gold:#b08a47;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.dark{--bg:#24181c;--card:#312227;--ink:#f7e6e8;--mute:#c6a3aa;--rose:#e8a0b0;--blush:#55363f;--gold:#d6b473;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1em/1.55 "Nunito Sans",system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px 14px 110px}
+h1,h2,h3,blockquote{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.2;margin:.2em 0 .5em}
+h1{font-size:2.1em;color:var(--rose)}h2{font-size:1.45em}
+section{background:var(--card);border:1px solid var(--blush);border-radius:18px 4px 18px 4px;padding:14px;margin:12px 0}
+blockquote{font-size:1.35em;margin:0;text-align:center}blockquote small{display:block;color:var(--gold);font-size:.7em}
+label{display:block;font-weight:700;font-size:.9em;margin:8px 0 2px}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--blush);border-radius:10px;padding:8px}
+textarea{min-height:68px;resize:vertical}input[type=checkbox]{width:auto}
+button{font:inherit;color:var(--ink);background:var(--blush);border:0;border-radius:20px;padding:7px 14px;margin:3px;cursor:pointer}
+button.on{background:var(--rose);color:var(--card)}
+:focus-visible{outline:2px solid var(--gold)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal button{margin:0;padding:6px 0;border-radius:9px;background:var(--bg)}
+.cal button.mark{box-shadow:inset 0 -4px var(--gold)}.cal button.on{background:var(--rose)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--blush);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1 0 auto;background:none;font-size:.78em;margin:1px;padding:8px}nav button.on{background:var(--rose)}
+progress{width:100%;accent-color:var(--rose)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:120px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--rose);color:var(--card);padding:10px 18px;border-radius:20px;display:none;width:max-content;max-width:90%}
+@media print{nav,button,#toast{display:none!important}section{break-inside:avoid}}
+</style></head><body>
+<main id="app"></main><nav id="nav"></nav><div id="toast" role="status"></div>
+<script>
+const KEY="faith2027",BULAN="Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split(" ");
+const VERSES=[["The Lord is my shepherd; I shall not want.","Psalm 23:1"],["Trust in the Lord with all thine heart.","Proverbs 3:5"],["Be still, and know that I am God.","Psalm 46:10"],["I am the resurrection, and the life.","John 11:25"],["We love him, because he first loved us.","1 John 4:19"],["Thy word is a lamp unto my feet.","Psalm 119:105"],["My grace is sufficient for thee.","2 Corinthians 12:9"],["Rejoice evermore. Pray without ceasing.","1 Thessalonians 5:16-17"],["Commit thy works unto the Lord.","Proverbs 16:3"],["Casting all your care upon him; for he careth for you.","1 Peter 5:7"],["In every thing give thanks.","1 Thessalonians 5:18"],["Emmanuel, God with us.","Matthew 1:23"]];
+const QUOTES=["Langkah kecil bersama Tuhan tetaplah sebuah perjalanan.","Bawa khawatirmu dalam doa, bukan sendirian.","Syukur membuka mata pada kebaikan yang sudah ada.","Setia dalam hal kecil hari ini."];
+const BOOKS="Kejadian:50,Keluaran:40,Imamat:27,Bilangan:36,Ulangan:34,Yosua:24,Hakim-hakim:21,Rut:4,1 Samuel:31,2 Samuel:24,1 Raja-raja:22,2 Raja-raja:25,1 Tawarikh:29,2 Tawarikh:36,Ezra:10,Nehemia:13,Ester:10,Ayub:42,Mazmur:150,Amsal:31,Pengkhotbah:12,Kidung Agung:8,Yesaya:66,Yeremia:52,Ratapan:5,Yehezkiel:48,Daniel:12,Hosea:14,Yoel:3,Amos:9,Obaja:1,Yunus:4,Mikha:7,Nahum:3,Habakuk:3,Zefanya:3,Hagai:2,Zakharia:14,Maleakhi:4,Matius:28,Markus:16,Lukas:24,Yohanes:21,Kisah Para Rasul:28,Roma:16,1 Korintus:16,2 Korintus:13,Galatia:6,Efesus:6,Filipi:4,Kolose:4,1 Tesalonika:5,2 Tesalonika:3,1 Timotius:6,2 Timotius:4,Titus:3,Filemon:1,Ibrani:13,Yakobus:5,1 Petrus:5,2 Petrus:3,1 Yohanes:5,2 Yohanes:1,3 Yohanes:1,Yudas:1,Wahyu:22".split(",").map(b=>{const[n,c]=b.split(":");return[n,+c]});
+const KATEGORI=["Iman","Pengembangan diri","Keluarga & relasi","Karier","Keuangan","Kesehatan","Impian"];
+let S={},saveOk=true;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){saveOk=false}
+const now=new Date(),iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let page="home",day=now.getFullYear()==2027?iso(now):"2027-01-01",month=+day.slice(5,7)-1,tab="Alkitab",book=null,dl=null;
+const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const get=p=>p.split(".").reduce((o,k)=>o?.[k],S);
+function set(p,v){const a=p.split("."),l=a.pop();let o=S;for(const k of a)o=o[k]??={};o[l]=v;save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Gagal menyimpan. Segera buat backup.")}}
+let tm;function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tm);tm=setTimeout(()=>e.style.display="none",3500)}
+const F=(p,l,type="area")=>`<label>${l}${type=="area"?`<textarea data-k="${p}">${esc(get(p))}</textarea>`:`<input type="${type}" data-k="${p}" value="${esc(get(p))}">`}</label>`;
+const Sel=(p,l,o)=>`<label>${l}<select data-k="${p}">${o.map(x=>`<option${get(p)==x?" selected":""}>${x}</option>`).join("")}</select></label>`;
+const card=(t,b)=>`<section><h2>${t}</h2>${b}</section>`;
+const btn=(a,v,t,on)=>`<button data-a="${a}" data-v="${v}" class="${on?"on":""}">${t}</button>`;
+const list=n=>Object.entries(S[n]||{});
+const filled=o=>o&&Object.values(o).some(v=>String(v).trim());
+function cal(m,mark){const first=new Date(2027,m,1).getDay(),n=new Date(2027,m+1,0).getDate();
+let h=`<div class="row">${btn("month",-1,"‹")}<h3 style="text-align:center">${BULAN[m]} 2027</h3>${btn("month",1,"›")}</div><div class="cal">`+["Mg","Sn","Sl","Rb","Km","Jm","Sb"].map(x=>`<b>${x}</b>`).join("")+"<span></span>".repeat(first);
+for(let i=1;i<=n;i++){const d=iso(new Date(2027,m,i));h+=`<button data-a="day" data-v="${d}" class="${d==day?"on":""} ${mark(d)?"mark":""}">${i}</button>`}return h+"</div>"}
+const thanks=d=>["g1","g2","g3"].some(k=>get(`days.${d}.${k}`));
+const verse=(v)=>`<blockquote>“${v[0]}”<small>${v[1]} (KJV)</small></blockquote>`;
+const dnum=()=>Math.round((new Date(day+"T12:00")-new Date("2027-01-01T12:00"))/864e5);
+const grat=d=>[1,2,3].map(i=>F(`days.${d}.g${i}`,"Syukur "+i,"text")).join("");
+const refl=d=>["Bagaimana saya melihat penyertaan Tuhan hari ini?","Apa yang Tuhan ajarkan kepada saya?","Apakah saya sudah mengutamakan Tuhan?","Apa yang perlu saya serahkan kepada Tuhan?"].map((q,i)=>F(`days.${d}.r${i}`,q)).join("");
+const prio=d=>[1,2,3].map(i=>`<div class="row"><input type="checkbox" style="flex:0;min-width:0" aria-label="Selesai" data-k="days.${d}.c${i}" ${get(`days.${d}.c${i}`)?"checked":""}><input aria-label="Prioritas ${i}" data-k="days.${d}.p${i}" value="${esc(get(`days.${d}.p${i}`))}" placeholder="Prioritas ${i}"></div>`).join("");
+const dateNav=()=>`<div class="row">${btn("shift",-1,"‹ Kemarin")}<input type="date" id="pick" aria-label="Tanggal" min="2027-01-01" max="2027-12-31" value="${day}">${btn("shift",1,"Besok ›")}</div>`;
+const longDate=d=>new Date(d+"T12:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const PAGES={
+home(){const n=Object.values(S.days||{}).filter(filled).length,h=now.getHours();
+return `<h1>Selamat ${h<11?"pagi":h<15?"siang":h<18?"sore":"malam"}${S.name?", "+esc(S.name):""}</h1><p>${longDate(iso(now))}. One Day at a Time, Walking With God.</p>
+<section><blockquote>“God is my Shepherd. I will trust His plans, follow His ways, and be grateful for His goodness.”</blockquote></section>
+<section>${verse(VERSES[(dnum()+12)%12])}<p style="text-align:center">${QUOTES[dnum()%4]}</p></section>
+${dateNav()}${card("Syukur hari ini",grat(day))}${card("Doa hari ini",F(`days.${day}.pray`,"Doaku"))}${card("Prioritas",prio(day))}
+${card("Perjalanan 2027",`<progress max="365" value="${n}"></progress><p>${n} dari 365 hari terisi</p>${[["daily","Jurnal harian"],["spiritual","Doa & Alkitab"],["goals","Tujuan"]].map(x=>btn("go",...x)).join("")}`)}
+<section>${cal(month,d=>filled(get("days."+d)))}</section>`},
+daily(){const d=`days.${day}.`;return `<h1>${longDate(day)}</h1>${dateNav()}<section>${verse(VERSES[(dnum()+12)%12])}${F(d+"verse","Ayat pilihanku","text")}</section>
+${card("Tiga hal yang kusyukuri",grat(day))}${card("Doa dan prioritas",F(d+"pray","Doa hari ini")+prio(day))}
+${card("Refleksi",F(d+"learn","Yang kupelajari")+F(d+"feel","Perasaan dan renunganku")+F(d+"good","Kebaikan Tuhan hari ini")+F(d+"next","Niat untuk besok"))}`},
+spiritual(){let h=`<h1>Spiritual</h1>`+["Alkitab","Doa","Syukur","Iman","Tracker"].map(t=>btn("tab",t,t,t==tab)).join("");
+const d=`days.${day}.`;
+if(tab=="Alkitab")h+=dateNav()+card("Bacaan harian",F(d+"book","Kitab","text")+F(d+"ch","Pasal dan ayat","text")+F(d+"note","Catatan firman")+F(d+"learned","Apa yang saya pelajari?")+F(d+"apply","Bagaimana menerapkannya?"))+`<section>${cal(month,x=>get(`days.${x}.ch`))}</section>`;
+if(tab=="Doa")h+=btn("add","prayers","+ Tambah doa")+(list("prayers").reverse().map(([i])=>{const p=`prayers.${i}.`;return `<section>${F(p+"date","Tanggal","date")}${F(p+"topic","Pokok doa","text")}${F(p+"text","Doa pribadi")}${Sel(p+"status","Status",["Sedang didoakan","Masih menunggu","Sudah dijawab"])}${F(p+"ans","Catatan jawaban")}${btn("del","prayers."+i,"Hapus")}</section>`}).join("")||"<p>Belum ada doa. Ketuk Tambah doa.</p>");
+if(tab=="Syukur"){const all=Object.entries(S.days||{}).filter(([k])=>+k.slice(5,7)==month+1).sort();h+=`<section>${cal(month,thanks)}</section>`+dateNav()+card("Syukur",grat(day))+card("Rangkuman "+BULAN[month],all.flatMap(([k,v])=>[v.g1,v.g2,v.g3].filter(Boolean).map(g=>`<p>${+k.slice(8)}: ${esc(g)}</p>`)).join("")||"<p>Belum ada catatan bulan ini.</p>")}
+if(tab=="Iman")h+=dateNav()+card("Refleksi iman",refl(day));
+if(tab=="Tracker"){const total=BOOKS.reduce((a,b)=>a+b[1],0),done=Object.values(S.read||{}).reduce((a,o)=>a+Object.values(o).filter(Boolean).length,0);
+h+=card("Bacaan Alkitab",`<progress max="${total}" value="${done}"></progress><p>${done} / ${total} pasal (${(done/total*100).toFixed(1)}%)</p>`)+[["Perjanjian Lama",0,39],["Perjanjian Baru",39,66]].map(([t,a,b])=>card(t,BOOKS.slice(a,b).map((x,j)=>{const i=a+j,c=Object.values(get("read."+i)||{}).filter(Boolean).length;return btn("book",i,`${x[0]} ${c}/${x[1]}`,book==i)+(book==i?`<div>${Array.from({length:x[1]},(_,k)=>btn("ch",k+1,k+1,get(`read.${i}.${k+1}`))).join("")}${F("bnote."+i,"Catatan kitab")}</div>`:"")}).join(""))).join("")}
+return h},
+goals(){return `<h1>My Life Goals</h1>${btn("add","goals","+ Tambah tujuan")}`+(list("goals").map(([i,g])=>{const p=`goals.${i}.`;return `<section>${Sel(p+"cat","Kategori",KATEGORI)}${F(p+"name","Nama tujuan","text")}${F(p+"why","Alasan")}${F(p+"steps","Langkah konkret")}${F(p+"due","Target tanggal","date")}<label>Progres: ${+g.pct||0}%<input type="range" max="100" step="5" data-k="${p}pct" value="${+g.pct||0}"></label>${Sel(p+"status","Status",["Not Started","In Progress","Completed"])}${btn("del","goals."+i,"Hapus")}</section>`}).join("")||"<p>Belum ada tujuan. Mulai dari satu saja.</p>")},
+planner(){const m=`months.${month}.`,q=(k,a)=>a.map((l,i)=>F(m+k+i,l)).join("");return `<h1>${BULAN[month]}</h1><section>${cal(month,d=>filled(get("days."+d)))}${verse(VERSES[month])}</section>
+${card("Tujuan bulan ini",q("t",["Rohani","Pribadi","Keluarga","Karier","Keuangan","Doa bulanan","Tanggal penting","Refleksi bulanan"]))}${card("Evaluasi akhir bulan",q("e",["Yang berhasil kucapai","Tantangan terbesar","Yang kupelajari","Berkat yang paling kusyukuri","Perbaikan bulan depan"]))}`},
+finance(){const m=`months.${month}.`,tx=list("tx").filter(([,t])=>t.m==month),sum=k=>tx.filter(([,t])=>t.type==k).reduce((a,[,t])=>a+(+t.amt||0),0),rp=v=>"Rp"+v.toLocaleString("id-ID"),out=sum("Pengeluaran")+sum("Tabungan")+sum("Persembahan"),B=+get(m+"budget")||0;
+return `<h1>Keuangan</h1><div class="row">${btn("month",-1,"‹")}<h3>${BULAN[month]}</h3>${btn("month",1,"›")}</div>
+${card("Ringkasan",["Pemasukan","Pengeluaran","Tabungan","Persembahan"].map(k=>`<p>${k}: <b>${rp(sum(k))}</b></p>`).join("")+`<p>Sisa anggaran: <b>${rp(B-out)}</b></p><p>Sisa kas: <b>${rp(sum("Pemasukan")-out)}</b></p>`+F(m+"budget","Anggaran bulanan (Rp)","number")+F("saveGoal","Target tabungan setahun (Rp)","number")+`<progress max="${+S.saveGoal||1}" value="${list("tx").filter(([,t])=>t.type=="Tabungan").reduce((a,[,t])=>a+(+t.amt||0),0)}"></progress>`)}
+${btn("add","tx","+ Catat transaksi")}${tx.map(([i])=>`<section><div class="row">${Sel(`tx.${i}.type`,"Jenis",["Pengeluaran","Pemasukan","Tabungan","Persembahan"])}${F(`tx.${i}.amt`,"Jumlah (Rp)","number")}</div>${F(`tx.${i}.note`,"Keterangan","text")}${btn("del","tx."+i,"Hapus")}</section>`).join("")}${card("Refleksi keuangan",F(m+"fin","Catatanku"))}`},
+reflection(){return `<h1>Refleksi 2027</h1>${card("10 berkat terbesar",Array.from({length:10},(_,i)=>F("year.b"+i,"Berkat "+(i+1),"text")).join(""))}${card("Melihat kembali",["Doa yang telah dijawab","Pelajaran hidup terbesar","Tujuan yang tercapai","Tantangan yang terlewati","Momen merasakan penyertaan Tuhan","Surat untuk diriku di 2028"].map((l,i)=>F("year.y"+i,l)).join(""))}<section><blockquote>“2027 is not about having a perfect year. It is about walking with a faithful God, one day at a time.”</blockquote></section>`},
+settings(){return `<h1>Pengaturan</h1>${card("Tampilan",F("name","Nama panggilan","text")+Sel("size","Ukuran tulisan",["Normal","Besar","Sangat besar"])+btn("dark","", S.dark?"Mode terang":"Mode gelap"))}
+${card("Data",`<p>Catatan disimpan hanya di browser ini. Buat backup secara berkala.</p>${dl?btn("backup","","Unduh backup JSON"):"<p>Unduhan file tidak tersedia di tampilan ini.</p>"}<label>Pulihkan dari file backup (menimpa data sekarang)<input type="file" id="restore" accept=".json,application/json"></label>${btn("go","journal","Lihat jurnal untuk PDF")}`)}`},
+journal(){const L={g1:"Syukur",g2:"Syukur",g3:"Syukur",pray:"Doa",verse:"Ayat",learn:"Pelajaran",feel:"Perasaan",good:"Kebaikan Tuhan",next:"Niat besok",book:"Kitab",ch:"Pasal",note:"Firman",learned:"Dipelajari",apply:"Penerapan",p1:"Prioritas",p2:"Prioritas",p3:"Prioritas",r0:"Penyertaan Tuhan",r1:"Ajaran Tuhan",r2:"Mengutamakan Tuhan",r3:"Diserahkan"};
+return `<h1>Jurnalku 2027</h1><p>Untuk menyimpan PDF, ketuk tombol di bawah lalu pilih Simpan sebagai PDF.</p>${btn("print","","Cetak / simpan PDF")}`+(Object.entries(S.days||{}).filter(([,v])=>filled(v)).sort().map(([d,v])=>card(longDate(d),Object.entries(L).filter(([k])=>v[k]).map(([k,l])=>`<p><b>${l}:</b> ${esc(v[k])}</p>`).join(""))).join("")||"<p>Belum ada isi jurnal.</p>")}
+};
+function render(){document.body.classList.toggle("dark",!!S.dark);document.documentElement.style.fontSize={Besar:"19px","Sangat besar":"22px"}[S.size]||"16px";
+$("#app").innerHTML=(saveOk?"":"<p><b>Penyimpanan tidak tersedia; catatan tidak akan tersimpan.</b></p>")+PAGES[page]();
+$("#nav").innerHTML=[["home","Home"],["daily","Journal"],["spiritual","Spiritual"],["goals","Goals"],["planner","Planner"],["finance","Finance"],["reflection","Reflection"],["settings","Atur"]].map(([v,t])=>btn("go",v,t,v==page)).join("")}
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;if(k)set(k,t.type=="checkbox"?t.checked:t.value)});
+document.addEventListener("change",async e=>{const t=e.target,k=t.dataset.k;
+if(t.id=="pick"&&t.value.startsWith("2027")){day=t.value;month=+day.slice(5,7)-1;render()}
+if(t.id=="restore"&&t.files[0]){try{const d=JSON.parse(await t.files[0].text());if(d.app!=KEY||!d.data)throw 0;S=d.data;save();render();toast("Data dipulihkan")}catch(x){toast("File bukan backup planner ini")}}
+if(!k)return;if(t.value=="Completed")toast("Puji Tuhan, satu tujuan tercapai!");else if(/g[123]$/.test(k)&&[1,2,3].every(i=>get(`days.${day}.g${i}`)))toast("Tiga syukur hari ini lengkap");
+if(t.tagName=="SELECT"||t.type=="range"||t.type=="number"||k=="size")render()});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const{a,v}=b.dataset;
+if(a=="print"){print();return}
+if(a=="go"){page=v;render();scrollTo(0,0);return}
+if(a=="day"){day=v;if(page=="home"||page=="planner")page="daily"}
+if(a=="month")month=(month+ +v+12)%12;
+if(a=="shift"){const d=new Date(day+"T12:00");d.setDate(d.getDate()+ +v);if(d.getFullYear()==2027){day=iso(d);month=d.getMonth()}}
+if(a=="tab")tab=v;
+if(a=="book")book=book==+v?null:+v;
+if(a=="ch"){const p=`read.${book}.${v}`;set(p,!get(p));if(Object.values(get("read."+book)).filter(Boolean).length==BOOKS[book][1])toast("Kitab "+BOOKS[book][0]+" selesai dibaca!")}
+if(a=="add")set(`${v}.${Date.now()}`,v=="tx"?{m:month,type:"Pengeluaran"}:v=="prayers"?{date:day}:{pct:0});
+if(a=="del"){if(b.textContent!="Yakin hapus?"){b.textContent="Yakin hapus?";return}const[n,i]=v.split(".");delete S[n][i];save()}
+if(a=="dark"){S.dark=!S.dark;save()}
+if(a=="backup"){try{await dl.save({filename:"planner-2027-backup.json",data:JSON.stringify({app:KEY,data:S})})}catch(x){toast("Backup belum tersimpan")}return}
+render()});
+render();
+dl={async save({filename,data}){const f=new File([data],filename,{type:"application/json"});
+if(navigator.canShare?.({files:[f]}))return navigator.share({files:[f]});
+const l=document.createElement("a");l.href=URL.createObjectURL(f);l.download=filename;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000)}};
+navigator.storage?.persist?.();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>toast("Siap dipakai offline")).catch(()=>toast("Mode offline gagal dipasang"));
+</script></body></html>
